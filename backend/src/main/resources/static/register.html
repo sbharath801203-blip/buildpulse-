@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | BuildPulse</title>
+
+    <link rel="stylesheet" href="register.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <section class="register-left">
+
+        <div class="logo">
+            🏗 Build<span>Pulse</span>
+        </div>
+
+        <h1>
+            Start Managing<br>
+            Your Construction<br>
+            <span>Business Smarter.</span>
+        </h1>
+
+        <p>
+            Bring all your construction sites, workers,
+            materials, expenses and project activities
+            together in one intelligent platform.
+        </p>
+
+        <div class="benefits">
+            <p>✓ Manage Multiple Construction Sites</p>
+            <p>✓ Monitor Daily Site Activities</p>
+            <p>✓ Track Expenses and Materials</p>
+            <p>✓ Get AI-Powered Project Insights</p>
+        </div>
+
+    </section>
+
+    <section class="register-right">
+
+        <div class="register-card">
+
+            <h2>Create Your Company Account</h2>
+
+            <p class="subtitle">
+                Register your construction company with BuildPulse.
+            </p>
+
+            <form id="registerForm">
+
+                <div class="input-group">
+                    <label for="companyName">Company Name</label>
+                    <input type="text" id="companyName"
+                           name="companyName"
+                           placeholder="Enter company name" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="ownerName">Company Owner Name</label>
+                    <input type="text" id="ownerName"
+                           name="ownerName"
+                           placeholder="Enter owner name" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Business Email</label>
+                    <input type="email" id="email"
+                           name="email"
+                           placeholder="Enter business email" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="phone">Mobile Number</label>
+                    <input type="tel" id="phone"
+                           name="phone"
+                           placeholder="Enter mobile number"
+                           pattern="[0-9]{10}"
+                           maxlength="10" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password"
+                           name="password"
+                           placeholder="Create password"
+                           minlength="8" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword"
+                           name="confirmPassword"
+                           placeholder="Re-enter password"
+                           minlength="8" required>
+                </div>
+
+                <label class="terms">
+                    <input type="checkbox" id="terms" required>
+                    I agree to the Terms and Conditions
+                </label>
+
+                <div id="registerMessage"
+                     role="status"
+                     aria-live="polite"></div>
+
+                <button type="submit" class="register-btn"
+                        id="registerButton">
+                    Create Company Account →
+                </button>
+
+            </form>
+
+            <div class="login-link">
+                Already have an account?
+                <a href="/login.html">Sign In</a>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

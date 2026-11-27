@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Construction Sites | BuildPulse</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fa;
+    color: #222222;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #101820;
+    position: fixed;
+    padding: 25px 18px;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #f5b82e;
+    margin: 5px 10px 40px;
+}
+
+.sidebar a {
+    display: block;
+    color: #c4cbd2;
+    text-decoration: none;
+    padding: 13px 12px;
+    margin-bottom: 7px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #29343d;
+    color: #f5b82e;
+    font-weight: bold;
+}
+
+/* MAIN */
+.main {
+    margin-left: 250px;
+    padding: 30px;
+    min-height: 100vh;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.header h1 {
+    font-size: 28px;
+    color: #222222;
+}
+
+.header p {
+    color: #777777;
+    margin-top: 7px;
+}
+
+/* STATS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card,
+.panel {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+}
+
+.stat-card {
+    padding: 23px;
+    border-left: 4px solid #f5b82e;
+}
+
+.stat-card p {
+    color: #777777;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    color: #222222;
+}
+
+/* PANELS */
+.panel {
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.panel h2 {
+    margin-bottom: 20px;
+    color: #222222;
+    font-size: 20px;
+}
+
+/* FORM */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: 600;
+    font-size: 13px;
+    color: #444444;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #d5d9df;
+    border-radius: 7px;
+    color: #222222;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #f5b82e;
+    box-shadow: 0 0 0 2px rgba(245,184,46,.15);
+}
+
+.form-group select option {
+    background: #ffffff;
+    color: #222222;
+}
+
+/* BUTTONS */
+.form-actions {
+    margin-top: 22px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    background: #f5b82e;
+    color: #101820;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #e5a91c;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+#cancelButton {
+    background: #e9ecef;
+    color: #333333;
+    display: none;
+}
+
+#cancelButton:hover {
+    background: #d9dde2;
+}
+
+#message {
+    margin-top: 15px;
+    font-weight: 600;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* TABLE */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th, td {
+    padding: 15px 14px;
+    text-align: left;
+    border-bottom: 1px solid #eeeeee;
+}
+
+th {
+    background: #f4f6fa;
+    color: #444444;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+td {
+    color: #555555;
+    font-size: 13px;
+}
+
+tr:hover td {
+    background: #fafafa;
+}
+
+td button {
+    margin: 3px;
+    padding: 8px 12px;
+}
+
+td button:last-child {
+    background: #fde8e8;
+    color: #b42332;
+}
+
+td button:last-child:hover {
+    background: #f8d2d5;
+}
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .main {
+        margin-left: 200px;
+        padding: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">🏗 Build<span style="color:#ffffff">Pulse</span></div>
+
+    <nav>
+        <a href="dashboard.html">Overview</a>
+        <a href="projects.html">Projects</a>
+        <a href="sites.html" class="active">Construction Sites</a>
+        <a href="employees.html">Employees</a>
+        <a href="daily-reports.html">Daily Reports</a>
+        <a href="materials.html">Materials</a>
+        <a href="expenses.html">Expenses</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+
+</aside>
+
+<main class="main">
+
+    <header class="header">
+        <div>
+            <h1>Construction Sites</h1>
+            <p id="welcomeUser">Welcome, User</p>
+        </div>
+    </header>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Sites</p>
+            <h2 id="totalSites">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Active Sites</p>
+            <h2 id="activeSites">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Completed Sites</p>
+            <h2 id="completedSites">0</h2>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Add Construction Site</h2>
+
+        <form id="siteForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="siteName">Site Name</label>
+                    <input type="text" id="siteName"
+                           placeholder="ABC Construction Site" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location"
+                           placeholder="Trichy" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="manager">Site Manager</label>
+                    <input type="text" id="manager"
+                           placeholder="Manager Name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="startDate">Start Date</label>
+                    <input type="date" id="startDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Site Status</label>
+                    <select id="status" required>
+                        <option value="Active">Active</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="progress">Progress (%)</label>
+                    <input type="number" id="progress"
+                           min="0" max="100" value="0" required>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit" id="saveButton">
+                    Add Site
+                </button>
+
+                <button type="button" id="cancelButton">
+                    Cancel
+                </button>
+
+            </div>
+
+            <p id="message"></p>
+
+        </form>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Construction Site Details</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Site Name</th>
+                        <th>Location</th>
+                        <th>Manager</th>
+                        <th>Start Date</th>
+                        <th>Status</th>
+                        <th>Progress</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="siteTable">
+                    <tr>
+                        <td colspan="8">Loading sites...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="sites.js"></script>
+
+</body>
+</html>

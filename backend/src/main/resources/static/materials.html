@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materials | BuildPulse</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fa;
+    display: flex;
+    color: #222;
+}
+
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: #101820;
+    color: white;
+    padding: 25px 18px;
+    position: fixed;
+    overflow-y: auto;
+}
+
+.logo {
+    color: #f5b82e;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.sidebar a {
+    display: block;
+    color: #ddd;
+    text-decoration: none;
+    padding: 13px 15px;
+    margin: 6px 0;
+    border-radius: 7px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #f5b82e;
+    color: #101820;
+}
+
+.main {
+    margin-left: 240px;
+    width: calc(100% - 240px);
+    padding: 30px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    font-size: 27px;
+}
+
+.header p {
+    color: #777;
+    margin-top: 5px;
+}
+
+button {
+    border: none;
+    background: #f5b82e;
+    padding: 11px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e4a914;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #0000000a;
+}
+
+.stat-card p {
+    color: #777;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    margin-top: 10px;
+    font-size: 27px;
+}
+
+.panel {
+    background: white;
+    padding: 23px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px #0000000a;
+}
+
+.panel h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #f5b82e;
+}
+
+.form-actions {
+    margin-top: 20px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th, td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+th {
+    background: #f8f9fb;
+    color: #555;
+}
+
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.available {
+    background: #d9f5e5;
+    color: #16834b;
+}
+
+.low {
+    background: #fff0ce;
+    color: #b77900;
+}
+
+.delete-btn {
+    background: #ffe0e0;
+    color: #c62828;
+    padding: 7px 10px;
+}
+
+.delete-btn:hover {
+    background: #ffcaca;
+}
+
+@media(max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        width: 75px;
+        padding: 15px 8px;
+    }
+
+    .logo {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .sidebar a {
+        font-size: 11px;
+        padding: 12px 5px;
+        text-align: center;
+    }
+
+    .main {
+        margin-left: 75px;
+        width: calc(100% - 75px);
+        padding: 15px;
+    }
+
+    .stats,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        align-items: flex-start;
+        gap: 12px;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">BuildPulse</div>
+
+    <a href="dashboard.html">Dashboard</a>
+    <a href="projects.html">Projects</a>
+    <a href="sites.html">Construction Sites</a>
+    <a href="employees.html">Employees</a>
+    <a href="daily-reports.html">Daily Reports</a>
+    <a href="materials.html" class="active">Materials</a>
+    <a href="expenses.html">Expenses</a>
+    <a href="analytics.html">Analytics</a>
+    <a href="settings.html">Settings</a>
+</aside>
+
+<main class="main">
+
+    <div class="header">
+        <div>
+            <h1>Materials Management</h1>
+            <p>Track construction materials and stock availability</p>
+        </div>
+
+        <button type="button"
+            onclick="document.getElementById('materialName').focus()">
+            + Add Material
+        </button>
+    </div>
+
+    <!-- MATERIAL STATISTICS -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Materials</p>
+            <h2 id="totalMaterials">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Stock</p>
+            <h2 id="totalStock">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Used Quantity</p>
+            <h2 id="usedStock">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Low Stock Alerts</p>
+            <h2 id="lowStock">0</h2>
+        </div>
+
+    </section>
+
+    <!-- ADD MATERIAL FORM -->
+    <section class="panel">
+
+        <h2>Add New Material</h2>
+
+        <form id="materialForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Material Name</label>
+                    <input type="text"
+                        id="materialName"
+                        placeholder="Example: Cement"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Construction Site</label>
+                    <input type="text"
+                        id="siteName"
+                        placeholder="Enter site name"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Material Category</label>
+
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Building Material">Building Material</option>
+                        <option value="Electrical Material">Electrical Material</option>
+                        <option value="Plumbing Material">Plumbing Material</option>
+                        <option value="Finishing Material">Finishing Material</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Quantity</label>
+                    <input type="number"
+                        id="quantity"
+                        min="0.01"
+                        step="any"
+                        placeholder="Enter quantity"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Used Quantity</label>
+                    <input type="number"
+                        id="used"
+                        min="0"
+                        step="any"
+                        value="0"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Unit</label>
+
+                    <select id="unit" required>
+                        <option value="">Select Unit</option>
+                        <option value="Bags">Bags</option>
+                        <option value="Kg">Kg</option>
+                        <option value="Tonnes">Tonnes</option>
+                        <option value="Cubic Feet">Cubic Feet</option>
+                        <option value="Pieces">Pieces</option>
+                        <option value="Litres">Litres</option>
+                        <option value="Metres">Metres</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Cost Per Unit (₹)</label>
+                    <input type="number"
+                        id="cost"
+                        min="0"
+                        step="any"
+                        placeholder="Enter cost"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Low Stock Alert Level</label>
+                    <input type="number"
+                        id="alertLevel"
+                        min="0"
+                        step="any"
+                        placeholder="Example: 10"
+                        required>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit">Save Material</button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- MATERIAL TABLE -->
+    <section class="panel">
+
+        <h2>Material Stock Overview</h2>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Site</th>
+                        <th>Category</th>
+                        <th>Total Stock</th>
+                        <th>Used</th>
+                        <th>Remaining</th>
+                        <th>Cost</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="materialTable">
+                    <tr>
+                        <td colspan="9" style="text-align:center">
+                            Loading materials...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- ONLY ONE JAVASCRIPT FILE -->
+<script src="materials.js"></script>
+
+</body>
+</html>

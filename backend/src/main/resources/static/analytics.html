@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics | BuildPulse</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fa;
+    color: #222;
+}
+
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: #101820;
+    color: white;
+    padding: 25px 18px;
+    position: fixed;
+    overflow-y: auto;
+}
+
+.logo {
+    color: #f5b82e;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.sidebar a {
+    display: block;
+    color: #ddd;
+    text-decoration: none;
+    padding: 13px 15px;
+    margin: 6px 0;
+    border-radius: 7px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #f5b82e;
+    color: #101820;
+}
+
+.main {
+    margin-left: 240px;
+    padding: 30px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.header p {
+    color: #777;
+    margin-top: 5px;
+}
+
+button {
+    background: #f5b82e;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e5a817;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card, .panel {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #0000000a;
+}
+
+.card p {
+    color: #777;
+    font-size: 14px;
+}
+
+.card h2 {
+    margin-top: 10px;
+    font-size: 25px;
+}
+
+.panel {
+    margin-bottom: 25px;
+}
+
+.panel h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.bar-row {
+    margin-bottom: 18px;
+}
+
+.bar-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.bar-bg, .progress-bg {
+    height: 12px;
+    background: #edf0f4;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    background: #f5b82e;
+    border-radius: 20px;
+}
+
+.progress-item {
+    margin-bottom: 18px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #20a56b;
+    border-radius: 20px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 14px 10px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+th {
+    background: #f8f9fb;
+}
+
+.message {
+    text-align: center;
+    color: #777;
+    padding: 30px 10px;
+}
+
+.error {
+    color: #c62828;
+}
+
+.note {
+    font-size: 13px;
+    color: #777;
+    margin-top: 12px;
+}
+
+@media(max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        width: 75px;
+        padding: 15px 8px;
+    }
+    .logo {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+    .sidebar a {
+        font-size: 11px;
+        padding: 12px 5px;
+        text-align: center;
+    }
+    .main {
+        margin-left: 75px;
+        padding: 15px;
+    }
+    .stats {
+        grid-template-columns: 1fr;
+    }
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">BuildPulse</div>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="projects.html">Projects</a>
+    <a href="sites.html">Construction Sites</a>
+    <a href="employees.html">Employees</a>
+    <a href="daily-reports.html">Daily Reports</a>
+    <a href="materials.html">Materials</a>
+    <a href="expenses.html">Expenses</a>
+    <a href="analytics.html" class="active">Analytics</a>
+    <a href="settings.html">Settings</a>
+</aside>
+
+<main class="main">
+
+    <div class="header">
+        <div>
+            <h1>Analytics Dashboard</h1>
+            <p>Real-time construction project performance</p>
+        </div>
+
+        <button onclick="loadAnalytics()">Refresh Data</button>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <section class="stats">
+
+        <div class="card">
+            <p>Total Projects</p>
+            <h2 id="projects">--</h2>
+        </div>
+
+        <div class="card">
+            <p>Average Site Progress</p>
+            <h2 id="progress">--</h2>
+        </div>
+
+        <div class="card">
+            <p>Total Expenses</p>
+            <h2 id="expenses">--</h2>
+        </div>
+
+        <div class="card">
+            <p>Total Employees</p>
+            <h2 id="employees">--</h2>
+        </div>
+
+    </section>
+
+    <!-- CHARTS -->
+    <section class="chart-grid">
+
+        <div class="panel">
+            <h2>Expense Breakdown</h2>
+
+            <div id="expenseBreakdown">
+                <p class="message">Loading expense data...</p>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Project Progress</h2>
+
+            <div id="projectProgress">
+                <p class="message">Loading project data...</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- PROJECT TABLE -->
+    <section class="panel">
+
+        <h2>Project Performance</h2>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Project</th>
+                        <th>Location</th>
+                        <th>Progress</th>
+                        <th>Budget</th>
+                        <th>Spent</th>
+                    </tr>
+                </thead>
+
+                <tbody id="projectTable">
+                    <tr>
+                        <td colspan="5" class="message">
+                            Loading projects...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <p class="note">
+            Analytics are calculated from your company's database records.
+        </p>
+
+    </section>
+
+    <p id="pageMessage" class="message"></p>
+
+</main>
+
+<!-- External JavaScript -->
+<script src="analytics.js"></script>
+
+</body>
+</html>

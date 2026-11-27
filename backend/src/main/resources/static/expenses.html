@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expenses | BuildPulse</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fa;
+    color: #222;
+}
+
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: #101820;
+    color: white;
+    padding: 25px 18px;
+    position: fixed;
+}
+
+.logo {
+    color: #f5b82e;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.sidebar a {
+    display: block;
+    color: #ddd;
+    text-decoration: none;
+    padding: 13px 15px;
+    margin: 6px 0;
+    border-radius: 7px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #f5b82e;
+    color: #101820;
+}
+
+.main {
+    margin-left: 240px;
+    padding: 30px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    font-size: 27px;
+}
+
+.header p {
+    color: #777;
+    margin-top: 5px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #0000000a;
+}
+
+.stat-card p {
+    color: #777;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    margin-top: 10px;
+    font-size: 25px;
+}
+
+.panel {
+    background: white;
+    padding: 23px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px #0000000a;
+}
+
+.panel h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #f5b82e;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+button {
+    background: #f5b82e;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e4a914;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.form-actions {
+    margin-top: 20px;
+}
+
+#expenseMessage {
+    margin-top: 15px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th, td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+th {
+    background: #f8f9fb;
+    color: #555;
+}
+
+.delete-btn {
+    background: #ffe0e0;
+    color: #c62828;
+    padding: 7px 10px;
+}
+
+.category-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.category-card {
+    padding: 18px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+}
+
+.category-card p {
+    color: #777;
+    font-size: 14px;
+}
+
+.category-card h3 {
+    margin-top: 8px;
+    font-size: 20px;
+}
+
+@media(max-width: 1000px) {
+    .stats, .category-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        width: 75px;
+        padding: 15px 8px;
+    }
+
+    .logo {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .sidebar a {
+        font-size: 11px;
+        padding: 12px 5px;
+        text-align: center;
+    }
+
+    .main {
+        margin-left: 75px;
+        padding: 15px;
+    }
+
+    .stats, .category-list, .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">BuildPulse</div>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="projects.html">Projects</a>
+    <a href="sites.html">Construction Sites</a>
+    <a href="employees.html">Employees</a>
+    <a href="daily-reports.html">Daily Reports</a>
+    <a href="materials.html">Materials</a>
+    <a href="expenses.html" class="active">Expenses</a>
+    <a href="analytics.html">Analytics</a>
+    <a href="settings.html">Settings</a>
+</aside>
+
+<main class="main">
+
+    <div class="header">
+        <div>
+            <h1>Expenses Management</h1>
+            <p>Track and manage all construction project expenses</p>
+        </div>
+    </div>
+
+    <section class="stats">
+        <div class="stat-card">
+            <p>Total Expenses</p>
+            <h2 id="totalExpenses">₹0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Labour Expenses</p>
+            <h2 id="labourExpenses">₹0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Material Expenses</p>
+            <h2 id="materialExpenses">₹0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Other Expenses</p>
+            <h2 id="otherExpenses">₹0</h2>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Add New Expense</h2>
+
+        <form id="expenseForm">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Expense Date</label>
+                    <input type="date" id="expenseDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Construction Site</label>
+                    <input type="text" id="siteName"
+                           placeholder="Enter site name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Expense Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Labour">Labour</option>
+                        <option value="Material">Material</option>
+                        <option value="Equipment">Equipment</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Expense Description</label>
+                    <input type="text" id="description"
+                           placeholder="Example: Cement purchase" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Amount (₹)</label>
+                    <input type="number" id="amount"
+                           min="0.01" step="any"
+                           placeholder="Enter amount" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select id="paymentMethod" required>
+                        <option value="">Select Payment</option>
+                        <option value="Cash">Cash</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="Card">Card</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label>Additional Notes</label>
+                    <textarea id="notes"
+                        placeholder="Enter additional details (optional)"></textarea>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" id="saveButton">
+                    Save Expense
+                </button>
+
+                <p id="expenseMessage" role="status"></p>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Category-wise Expenses</h2>
+
+        <div class="category-list">
+            <div class="category-card">
+                <p>Labour</p>
+                <h3 id="labourCategory">₹0</h3>
+            </div>
+
+            <div class="category-card">
+                <p>Material</p>
+                <h3 id="materialCategory">₹0</h3>
+            </div>
+
+            <div class="category-card">
+                <p>Equipment</p>
+                <h3 id="equipmentCategory">₹0</h3>
+            </div>
+
+            <div class="category-card">
+                <p>Transport</p>
+                <h3 id="transportCategory">₹0</h3>
+            </div>
+
+            <div class="category-card">
+                <p>Other</p>
+                <h3 id="otherCategory">₹0</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Expense History</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Site</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Payment</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="expenseTable">
+                    <tr>
+                        <td colspan="7" style="text-align:center">
+                            Loading expenses...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<script>
+
+const API_URL = "/api/expenses";
+
+const form = document.getElementById("expenseForm");
+const saveButton = document.getElementById("saveButton");
+const message = document.getElementById("expenseMessage");
+
+document.getElementById("expenseDate").value =
+    new Date().toLocaleDateString("en-CA");
+
+function showMessage(text, success) {
+    message.textContent = text;
+    message.style.color = success ? "green" : "red";
+}
+
+function formatMoney(value) {
+    return "₹" + Number(value || 0).toLocaleString("en-IN", {
+        maximumFractionDigits: 2
+    });
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+// LOAD EXPENSES FROM DATABASE
+
+async function loadExpenses() {
+
+    try {
+
+        const response = await fetch(API_URL, {
+            method: "GET",
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+            const error = await response.text();
+            throw new Error(error || "Unable to load expenses");
+        }
+
+        const expenses = await response.json();
+
+        displayExpenses(expenses);
+
+    } catch (error) {
+
+        console.error("Expense loading error:", error);
+
+        document.getElementById("expenseTable").innerHTML = `
+            <tr>
+                <td colspan="7" style="text-align:center">
+                    Unable to load expenses. ${escapeHTML(error.message)}
+                </td>
+            </tr>`;
+
+        showMessage(error.message, false);
+    }
+}
+
+// SAVE EXPENSE TO DATABASE
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const amount = Number(
+        document.getElementById("amount").value
+    );
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        showMessage("Please enter a valid amount.", false);
+        return;
+    }
+
+    const expense = {
+
+        expenseDate: document.getElementById("expenseDate").value,
+
+        siteName: document.getElementById("siteName").value.trim(),
+
+        category: document.getElementById("category").value,
+
+        description: document.getElementById("description").value.trim(),
+
+        amount: amount,
+
+        paymentMethod: document.getElementById("paymentMethod").value,
+
+        notes: document.getElementById("notes").value.trim()
+
+    };
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    showMessage("", true);
+
+    try {
+
+        const response = await fetch(API_URL, {
+
+            method: "POST",
+
+            credentials: "same-origin",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(expense)
+
+        });
+
+        if (!response.ok) {
+
+            const error = await response.text();
+
+            throw new Error(error || "Expense save failed");
+
+        }
+
+        const savedExpense = await response.json();
+
+        if (!savedExpense.id) {
+            throw new Error("Server did not confirm the saved expense ID");
+        }
+
+        form.reset();
+
+        document.getElementById("expenseDate").value =
+            new Date().toLocaleDateString("en-CA");
+
+        showMessage("Expense saved successfully!", true);
+
+        await loadExpenses();
+
+    } catch (error) {
+
+        console.error("Expense save error:", error);
+
+        showMessage(
+            "Expense save failed: " + error.message,
+            false
+        );
+
+    } finally {
+
+        saveButton.disabled = false;
+        saveButton.textContent = "Save Expense";
+
+    }
+
+});
+
+// DISPLAY EXPENSE HISTORY
+
+function displayExpenses(expenses) {
+
+    const table = document.getElementById("expenseTable");
+
+    table.innerHTML = "";
+
+    if (!Array.isArray(expenses) || expenses.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="7" style="text-align:center">
+                    No expenses added yet
+                </td>
+            </tr>`;
+
+        updateSummary([]);
+        return;
+    }
+
+    expenses.forEach(item => {
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${escapeHTML(item.expenseDate)}</td>
+            <td>${escapeHTML(item.siteName)}</td>
+            <td>${escapeHTML(item.category)}</td>
+            <td>${escapeHTML(item.description)}</td>
+            <td>${formatMoney(item.amount)}</td>
+            <td>${escapeHTML(item.paymentMethod)}</td>
+            <td>
+                <button type="button"
+                    class="delete-btn"
+                    onclick="deleteExpense(${Number(item.id)})">
+                    Delete
+                </button>
+            </td>
+        `;
+
+        table.appendChild(row);
+
+    });
+
+    updateSummary(expenses);
+
+}
+
+// UPDATE TOTALS
+
+function updateSummary(expenses) {
+
+    const total = expenses.reduce(
+        (sum, item) => sum + Number(item.amount), 0
+    );
+
+    function categoryTotal(category) {
+
+        return expenses
+            .filter(item => item.category === category)
+            .reduce((sum, item) => sum + Number(item.amount), 0);
+
+    }
+
+    const labour = categoryTotal("Labour");
+    const material = categoryTotal("Material");
+    const equipment = categoryTotal("Equipment");
+    const transport = categoryTotal("Transport");
+    const other = categoryTotal("Other");
+
+    document.getElementById("totalExpenses").textContent =
+        formatMoney(total);
+
+    document.getElementById("labourExpenses").textContent =
+        formatMoney(labour);
+
+    document.getElementById("materialExpenses").textContent =
+        formatMoney(material);
+
+    document.getElementById("otherExpenses").textContent =
+        formatMoney(equipment + transport + other);
+
+    document.getElementById("labourCategory").textContent =
+        formatMoney(labour);
+
+    document.getElementById("materialCategory").textContent =
+        formatMoney(material);
+
+    document.getElementById("equipmentCategory").textContent =
+        formatMoney(equipment);
+
+    document.getElementById("transportCategory").textContent =
+        formatMoney(transport);
+
+    document.getElementById("otherCategory").textContent =
+        formatMoney(other);
+
+}
+
+// DELETE EXPENSE FROM DATABASE
+
+async function deleteExpense(id) {
+
+    if (!confirm("Are you sure you want to delete this expense?")) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(`${API_URL}/${id}`, {
+
+            method: "DELETE",
+
+            credentials: "same-origin"
+
+        });
+
+        if (!response.ok) {
+
+            const error = await response.text();
+
+            throw new Error(error || "Delete failed");
+
+        }
+
+        showMessage("Expense deleted successfully!", true);
+
+        await loadExpenses();
+
+    } catch (error) {
+
+        console.error("Expense delete error:", error);
+
+        showMessage(
+            "Delete failed: " + error.message,
+            false
+        );
+
+    }
+
+}
+
+// INITIAL DATABASE LOAD
+
+loadExpenses();
+
+</script>
+
+</body>
+</html>

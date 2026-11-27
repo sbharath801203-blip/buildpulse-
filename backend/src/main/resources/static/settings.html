@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings | BuildPulse</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fa;
+    color: #222;
+}
+
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: #101820;
+    color: white;
+    padding: 25px 18px;
+    position: fixed;
+}
+
+.logo {
+    color: #f5b82e;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.sidebar a {
+    display: block;
+    color: #ddd;
+    text-decoration: none;
+    padding: 13px 15px;
+    margin: 6px 0;
+    border-radius: 7px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #f5b82e;
+    color: #101820;
+}
+
+.main {
+    margin-left: 240px;
+    padding: 30px;
+}
+
+.header {
+    margin-bottom: 25px;
+}
+
+.header p {
+    color: #777;
+    margin-top: 5px;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 8px #0000000a;
+}
+
+.panel h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.panel-description {
+    color: #777;
+    font-size: 14px;
+    margin-top: -12px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #f5b82e;
+}
+
+button {
+    background: #f5b82e;
+    border: none;
+    padding: 11px 19px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e4a914;
+}
+
+.form-actions {
+    margin-top: 20px;
+}
+
+.notification-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.notification-row:last-child {
+    border-bottom: none;
+}
+
+.notification-row p {
+    color: #777;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.notification-row input {
+    width: 19px;
+    height: 19px;
+    accent-color: #f5b82e;
+    cursor: pointer;
+}
+
+.message {
+    margin-top: 14px;
+    font-size: 14px;
+    color: #16834b;
+}
+
+.danger-button {
+    background: #ffe0e0;
+    color: #c62828;
+}
+
+.danger-button:hover {
+    background: #ffcaca;
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        width: 75px;
+        padding: 15px 8px;
+    }
+
+    .logo {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .sidebar a {
+        font-size: 11px;
+        padding: 12px 5px;
+        text-align: center;
+    }
+
+    .main {
+        margin-left: 75px;
+        padding: 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">BuildPulse</div>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="projects.html">Projects</a>
+    <a href="sites.html">Construction Sites</a>
+    <a href="employees.html">Employees</a>
+    <a href="daily-reports.html">Daily Reports</a>
+    <a href="materials.html">Materials</a>
+    <a href="expenses.html">Expenses</a>
+    <a href="analytics.html">Analytics</a>
+    <a href="settings.html" class="active">Settings</a>
+</aside>
+
+<main class="main">
+
+    <div class="header">
+        <h1>Settings</h1>
+        <p>Manage your company, account and application preferences</p>
+    </div>
+
+    <!-- Company Settings -->
+    <section class="panel">
+        <h2>Company Profile</h2>
+        <p class="panel-description">
+            Update your construction company information
+        </p>
+
+        <form id="companyForm">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input type="text" id="companyName"
+                           placeholder="Enter company name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Company Email</label>
+                    <input type="email" id="companyEmail"
+                           placeholder="company@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="companyPhone"
+                           placeholder="Enter phone number">
+                </div>
+
+                <div class="form-group">
+                    <label>Company Website</label>
+                    <input type="url" id="companyWebsite"
+                           placeholder="https://example.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Company Address</label>
+                    <input type="text" id="companyAddress"
+                           placeholder="Enter company address">
+                </div>
+
+                <div class="form-group">
+                    <label>Business Type</label>
+                    <select id="businessType">
+                        <option value="">Select Business Type</option>
+                        <option>Construction Company</option>
+                        <option>Building Contractor</option>
+                        <option>Infrastructure Company</option>
+                        <option>Interior Contractor</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit">Save Company Details</button>
+            </div>
+            <p class="message" id="companyMessage"></p>
+        </form>
+    </section>
+
+    <!-- Account Settings -->
+    <section class="panel">
+        <h2>Account Settings</h2>
+        <p class="panel-description">
+            Manage your personal account information
+        </p>
+
+        <form id="accountForm">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName"
+                           placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="accountEmail"
+                           placeholder="Enter email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Role</label>
+                    <select id="role">
+                        <option>Company Admin</option>
+                        <option>Project Manager</option>
+                        <option>Site Engineer</option>
+                        <option>Supervisor</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit">Update Account</button>
+            </div>
+            <p class="message" id="accountMessage"></p>
+        </form>
+    </section>
+
+    <!-- Notification Settings -->
+    <section class="panel">
+        <h2>Notification Preferences</h2>
+        <p class="panel-description">
+            Choose which updates you want to receive
+        </p>
+
+        <div class="notification-row">
+            <div>
+                <b>Project Updates</b>
+                <p>Receive updates about project progress</p>
+            </div>
+            <input type="checkbox" id="projectNotifications" checked>
+        </div>
+
+        <div class="notification-row">
+            <div>
+                <b>Low Stock Alerts</b>
+                <p>Get alerts when construction materials are running low</p>
+            </div>
+            <input type="checkbox" id="stockNotifications" checked>
+        </div>
+
+        <div class="notification-row">
+            <div>
+                <b>Expense Notifications</b>
+                <p>Receive updates about new expenses</p>
+            </div>
+            <input type="checkbox" id="expenseNotifications" checked>
+        </div>
+
+        <div class="notification-row">
+            <div>
+                <b>Daily Reports</b>
+                <p>Get notified when engineers submit reports</p>
+            </div>
+            <input type="checkbox" id="reportNotifications" checked>
+        </div>
+
+        <div class="form-actions">
+            <button onclick="saveNotifications()">
+                Save Preferences
+            </button>
+        </div>
+
+        <p class="message" id="notificationMessage"></p>
+    </section>
+
+    <!-- Security Settings -->
+    <section class="panel">
+        <h2>Security Settings</h2>
+        <p class="panel-description">
+            Change your account password
+        </p>
+
+        <form id="passwordForm">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Current Password</label>
+                    <input type="password" id="currentPassword"
+                           placeholder="Enter current password" required>
+                </div>
+
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" id="newPassword"
+                           placeholder="Enter new password" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm New Password</label>
+                    <input type="password" id="confirmPassword"
+                           placeholder="Confirm new password" required>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit">Change Password</button>
+            </div>
+
+            <p class="message" id="passwordMessage"></p>
+        </form>
+    </section>
+
+    <!-- Application Settings -->
+    <section class="panel">
+        <h2>Application Settings</h2>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Language</label>
+                <select id="language">
+                    <option>English</option>
+                    <option>Tamil</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Currency</label>
+                <select id="currency">
+                    <option value="INR">Indian Rupee (₹)</option>
+                    <option value="USD">US Dollar ($)</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <button onclick="saveAppSettings()">
+                Save Application Settings
+            </button>
+        </div>
+
+        <p class="message" id="appMessage"></p>
+    </section>
+
+    <!-- Danger Zone -->
+    <section class="panel">
+        <h2>Account Actions</h2>
+        <p class="panel-description">
+            Sign out from your BuildPulse account
+        </p>
+
+        <button class="danger-button" onclick="logout()">
+            Logout
+        </button>
+    </section>
+
+</main>
+
+<script>
+function showMessage(id, message) {
+    document.getElementById(id).textContent = message;
+}
+
+document.getElementById("companyForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    showMessage("companyMessage",
+        "Company details validated. Database saving will be added later.");
+});
+
+document.getElementById("accountForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    showMessage("accountMessage",
+        "Account details validated. Database saving will be added later.");
+});
+
+function saveNotifications() {
+    const settings = {
+        projects: document.getElementById("projectNotifications").checked,
+        stock: document.getElementById("stockNotifications").checked,
+        expenses: document.getElementById("expenseNotifications").checked,
+        reports: document.getElementById("reportNotifications").checked
+    };
+
+    showMessage("notificationMessage",
+        "Notification preferences selected successfully (demo only).");
+}
+
+document.getElementById("passwordForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const current = document.getElementById("currentPassword").value;
+    const newPass = document.getElementById("newPassword").value;
+    const confirmPass = document.getElementById("confirmPassword").value;
+
+    if (newPass.length < 8) {
+        showMessage("passwordMessage",
+            "New password must contain at least 8 characters.");
+        return;
+    }
+
+    if (current === newPass) {
+        showMessage("passwordMessage",
+            "New password must be different from current password.");
+        return;
+    }
+
+    if (newPass !== confirmPass) {
+        showMessage("passwordMessage",
+            "New password and confirm password do not match.");
+        return;
+    }
+
+    showMessage("passwordMessage",
+        "Password format validated. Actual password change needs backend authentication.");
+
+    this.reset();
+});
+
+function saveAppSettings() {
+    showMessage("appMessage",
+        "Application preferences selected successfully (demo only).");
+}
+
+function logout() {
+    if (confirm("Are you sure you want to logout?")) {
+        alert("Logout will be connected to your login system during backend integration.");
+    }
+}
+</script>
+
+</body>
+</html>

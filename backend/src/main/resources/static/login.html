@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | BuildPulse</title>
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- Left Side -->
+        <section class="login-left">
+
+            <div class="logo">
+                🏗 Build<span>Pulse</span>
+            </div>
+
+            <h1>
+                Manage Your<br>
+                Construction Sites<br>
+                <span>Smarter.</span>
+            </h1>
+
+            <p>
+                Monitor every construction project from one place.
+                Manage workers, materials, expenses, daily site
+                activities and project progress with BuildPulse.
+            </p>
+
+        </section>
+
+        <!-- Right Side -->
+        <section class="login-right">
+
+            <div class="login-card">
+
+                <h2>Welcome Back!</h2>
+
+                <p class="subtitle">
+                    Sign in to your BuildPulse workspace.
+                </p>
+
+                <form id="loginForm">
+
+                    <!-- Workspace ID -->
+                    <div class="input-group">
+
+                        <label for="workspaceId">
+                            Company / Workspace ID
+                        </label>
+
+                        <input
+                            type="text"
+                            id="workspaceId"
+                            name="workspaceId"
+                            placeholder="Enter your company ID"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- Email -->
+                    <div class="input-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- Password -->
+                    <div class="input-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- Login Options -->
+                    <div class="login-options">
+
+                        <label class="remember">
+                            <input
+                                type="checkbox"
+                                id="remember"
+                                name="remember"
+                            >
+                            Remember me
+                        </label>
+
+                        <a href="#" id="forgotPassword">
+                            Forgot Password?
+                        </a>
+
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit" class="login-btn">
+                        Sign In →
+                    </button>
+
+                    <!-- Message -->
+                    <p id="loginMessage" role="alert"></p>
+
+                </form>
+
+                <!-- Register -->
+                <div class="register-link">
+
+                    Don't have an account?
+
+                    <a href="/register">
+                        Create Company Account
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- LOGIN API CONNECTION -->
+    <script>
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        loginForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const workspaceId =
+                document.getElementById("workspaceId").value.trim();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const password =
+                document.getElementById("password").value;
+
+            const button =
+                document.querySelector(".login-btn");
+
+            const message =
+                document.getElementById("loginMessage");
+
+            button.disabled = true;
+            button.textContent = "Signing In...";
+
+            message.textContent = "";
+            message.style.color = "red";
+
+            try {
+
+                const response = await fetch("/api/auth/login", {
+
+                    method: "POST",
+
+                    credentials: "same-origin",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        workspaceId: workspaceId,
+                        email: email,
+                        password: password
+
+                    })
+
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message || "Invalid login credentials!"
+                    );
+
+                }
+
+                // Validate login response
+                if (data.companyId == null) {
+
+                    throw new Error(
+                        "Company ID missing in login response."
+                    );
+
+                }
+
+                // Clear previous login information
+                sessionStorage.clear();
+
+                // Store login information
+                sessionStorage.setItem(
+                    "ownerName",
+                    data.ownerName
+                );
+
+                sessionStorage.setItem(
+                    "email",
+                    data.email
+                );
+
+                sessionStorage.setItem(
+                    "role",
+                    data.role
+                );
+
+                sessionStorage.setItem(
+                    "workspaceId",
+                    data.workspaceId
+                );
+
+                // Store Company ID
+                sessionStorage.setItem(
+                    "companyId",
+                    data.companyId
+                );
+
+                message.style.color = "green";
+
+                message.textContent =
+                    "Login successful! Opening dashboard...";
+
+                // Redirect to Dashboard
+                window.location.replace("/dashboard.html");
+
+            }
+
+            catch(error) {
+
+                message.style.color = "red";
+
+                message.textContent = error.message;
+
+            }
+
+            finally {
+
+                button.disabled = false;
+
+                button.textContent = "Sign In →";
+
+            }
+
+        });
+
+
+        // Forgot Password
+        document.getElementById("forgotPassword")
+            .addEventListener("click", function(event) {
+
+                event.preventDefault();
+
+                alert("Password reset feature is coming soon!");
+
+            });
+
+    </script>
+
+</body>
+
+</html>

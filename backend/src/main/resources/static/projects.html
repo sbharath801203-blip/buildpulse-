@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects | BuildPulse</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fa;
+    color: #222222;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #101820;
+    padding: 25px 18px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 45px;
+    color: white;
+}
+
+.logo span {
+    color: #f5b82e;
+}
+
+.nav a {
+    display: block;
+    text-decoration: none;
+    color: #c4cbd2;
+    padding: 14px;
+    margin-bottom: 8px;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: #29343d;
+    color: #f5b82e;
+    font-weight: 600;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.top h1 {
+    font-size: 30px;
+    color: #222222;
+}
+
+.top p {
+    color: #777777;
+    margin-top: 7px;
+}
+
+#welcomeUser {
+    font-weight: 600;
+    color: #222222;
+}
+
+/* PROJECT COUNT */
+.count-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-left: 5px solid #f5b82e;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+}
+
+.count-card p {
+    color: #777777;
+}
+
+.count-card h2 {
+    font-size: 30px;
+    margin-top: 8px;
+    color: #222222;
+}
+
+.count-card p:last-child {
+    margin-top: 7px;
+    font-size: 13px;
+}
+
+/* PANELS */
+.panel {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+}
+
+.panel h2 {
+    margin-bottom: 20px;
+    color: #222222;
+    font-size: 20px;
+}
+
+/* FORM */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: 600;
+    font-size: 13px;
+    color: #444444;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #d5d9df;
+    border-radius: 7px;
+    color: #222222;
+    outline: none;
+    font-size: 14px;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: #f5b82e;
+    box-shadow: 0 0 0 2px rgba(245,184,46,.15);
+}
+
+.field select option {
+    background: #ffffff;
+    color: #222222;
+}
+
+/* BUTTON */
+.btn {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+.primary {
+    background: #f5b82e;
+    color: #101820;
+}
+
+.primary:hover {
+    background: #e5a91c;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* TABLE */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eeeeee;
+}
+
+th {
+    background: #f4f6fa;
+    color: #444444;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+td {
+    color: #555555;
+    font-size: 13px;
+}
+
+tr:hover td {
+    background: #fafafa;
+}
+
+/* STATUS */
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.active-status {
+    background: #e4f5e9;
+    color: #218447;
+}
+
+.completed-status {
+    background: #eeeeee;
+    color: #555555;
+}
+
+#message {
+    margin-top: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+
+/* MOBILE */
+@media(max-width: 750px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .nav {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .nav a {
+        padding: 10px;
+    }
+
+    .main {
+        padding: 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">🏗 Build<span>Pulse</span></div>
+
+    <nav class="nav">
+        <a href="dashboard.html">Overview</a>
+        <a href="projects.html" class="active">Projects</a>
+        <a href="sites.html">Construction Sites</a>
+        <a href="employees.html">Employees</a>
+        <a href="daily-reports.html">Daily Reports</a>
+        <a href="materials.html">Materials</a>
+        <a href="expenses.html">Expenses</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+
+</aside>
+
+<main class="main">
+
+    <header class="top">
+        <div>
+            <h1>Projects Management</h1>
+            <p>Manage your construction projects.</p>
+        </div>
+
+        <span id="welcomeUser">Welcome, User</span>
+    </header>
+
+    <section class="count-card">
+        <p>Total Projects</p>
+        <h2 id="projectCount">0 / 4</h2>
+        <p>Maximum 4 projects allowed.</p>
+    </section>
+
+    <section class="panel">
+
+        <h2 id="formTitle">➕ Add New Project</h2>
+
+        <form id="projectForm">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="projectName">Project Name</label>
+                    <input
+                        type="text"
+                        id="projectName"
+                        placeholder="ABC Residential Building"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="location">Project Location</label>
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="Madurai"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="startDate">Start Date</label>
+                    <input
+                        type="date"
+                        id="startDate"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="status">Project Status</label>
+                    <select id="status" required>
+                        <option value="Active">Active</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn primary"
+                id="saveButton"
+            >
+                Save Project
+            </button>
+
+            <p id="message" role="status"></p>
+
+        </form>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>📋 Project List</h2>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Project Name</th>
+                        <th>Location</th>
+                        <th>Start Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="projectTable">
+                    <tr>
+                        <td colspan="6">Loading projects...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="projects.js"></script>
+
+</body>
+</html>
